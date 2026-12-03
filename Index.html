@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorando Nossas Emoções</title>
+    <!-- Carregando Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carregando Google Fonts: Nunito e Plus Jakarta Sans para um visual moderno e acolhedor -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
+                        'card-hover': '0 10px 25px -5px rgba(15, 23, 42, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Suavização de rolagem e ajustes finos de textarea */
+        html {
+            scroll-behavior: smooth;
+        }
+        textarea.auto-expand {
+            overflow-y: hidden;
+            min-height: 92px;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-slate-50 via-indigo-50/30 to-slate-100/80 min-h-screen text-slate-700 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Barra de Progresso Fixa no Topo -->
+    <div class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/70 shadow-xs transition-all">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <span class="text-xl" aria-hidden="true">🌈</span>
+                <span class="font-display font-bold text-slate-800 text-sm sm:text-base hidden sm:inline">
+                    Explorando Nossas Emoções
+                </span>
+                <span id="progress-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
+                    0 de 10 respondidas
+                </span>
+            </div>
+            
+            <div class="flex items-center gap-3 flex-1 max-w-xs sm:max-w-sm">
+                <div class="w-full h-2.5 bg-slate-200/80 rounded-full overflow-hidden p-0.5">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+                </div>
+                <span id="progress-percent" class="text-xs font-extrabold text-slate-500 w-9 text-right">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cabeçalho Acolhedor -->
+    <header class="pt-10 pb-8 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 bg-white px-4 py-1.5 rounded-full shadow-soft border border-slate-200/70 mb-4">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Espaço Seguro de Expressão</span>
+        </div>
+        <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight mb-3">
+            Explorando Nossas Emoções
+        </h1>
+        <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+            Cada sentimento conta uma história importante sobre nós. Sinta-se à vontade para escrever com suas próprias palavras — não há respostas certas ou erradas.
+        </p>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="px-4 sm:px-6 lg:px-8 pb-20 max-w-4xl mx-auto">
+        
+        <!-- Cartão de Identificação do Participante -->
+        <section aria-label="Identificação" class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-slate-200/80 mb-8 transition-all hover:shadow-card-hover">
+            <div class="flex items-center gap-3.5 mb-5">
+                <div class="w-11 h-11 rounded-2xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center text-xl shadow-2xs">
+                    🪪
+                </div>
+                <div>
+                    <h2 class="font-display text-lg font-bold text-slate-800">Identificação do Participante</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">Opcional — ajuda a organizar o relatório ao final</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+                <div class="sm:col-span-2">
+                    <label for="participant-name" class="block text-sm font-bold text-slate-700 mb-1.5">
+                        Nome ou Apelido
+                    </label>
+                    <input 
+                        type="text" 
+                        id="participant-name" 
+                        placeholder="Ex: Lucas, Maria Clara..." 
+                        class="w-full px-4 py-3 rounded-2xl bg-slate-50/80 border border-slate-200 text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-400 focus:border-transparent transition-all"
+                    >
+                </div>
+                <div>
+                    <label for="session-date" class="block text-sm font-bold text-slate-700 mb-1.5">
+                        Data do Registro
+                    </label>
+                    <input 
+                        type="date" 
+                        id="session-date" 
+                        class="w-full px-4 py-3 rounded-2xl bg-slate-50/80 border border-slate-200 text-slate-800 focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-400 focus:border-transparent transition-all"
+                    >
+                </div>
+            </div>
+        </section>
+
+        <!-- Container dos Cartões de Emoções -->
+        <form id="emotions-form" class="space-y-6" onsubmit="return false;">
+            <div id="cards-container" class="grid grid-cols-1 gap-6">
+                <!-- Renderizado dinamicamente via JavaScript -->
+            </div>
+        </form>
+
+        <!-- Área do Profissional -->
+        <section aria-label="Área do Profissional" class="mt-14 bg-slate-900 text-white rounded-3xl p-6 sm:p-9 shadow-xl relative overflow-hidden">
+            <!-- Elementos decorativos de fundo -->
+            <div class="absolute -top-24 -right-24 w-64 h-64 bg-indigo-500/20 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-purple-500/20 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div class="relative z-10">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-2xl shrink-0">
+                            📋
+                        </div>
+                        <div>
+                            <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-indigo-300 mb-1">
+                                Área do Profissional / Aplicador
+                            </span>
+                            <h2 class="font-display text-xl sm:text-2xl font-bold text-white">
+                                Exportar Perguntas e Respostas
+                            </h2>
+                            <p class="text-sm text-slate-300 mt-1 max-w-xl">
+                                Copie o relatório pronto para colar em prontuários e mensagens, baixe o arquivo <code class="text-indigo-300 font-semibold">.txt</code> ou visualize antes de salvar.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Botão Pré-visualizar Texto -->
+                    <button 
+                        type="button" 
+                        id="btn-preview"
+                        class="self-start sm:self-center px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-xs sm:text-sm transition-all flex items-center gap-2 shrink-0 focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                    >
+                        <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                        </svg>
+                        <span id="preview-btn-label">Pré-visualizar Texto</span>
+                    </button>
+                </div>
+
+                <!-- Acordeão de Pré-visualização do Relatório -->
+                <div id="preview-container" class="hidden mt-6 bg-slate-950/70 border border-slate-800 rounded-2xl p-4 sm:p-5 transition-all">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Prévia do Relatório Formatado</span>
+                        <span class="text-xs text-slate-500">Atualizado em tempo real</span>
+                    </div>
+                    <pre id="preview-content" class="text-xs sm:text-sm text-slate-200 font-mono whitespace-pre-wrap break-words max-h-72 overflow-y-auto p-3 rounded-xl bg-slate-900/90 border border-slate-800/80 leading-relaxed"></pre>
+                </div>
+
+                <!-- Botões Principais de Ação -->
+                <div class="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                    <!-- Grupo Esquerdo: Copiar e Baixar -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1">
+                        <!-- Botão Copiar Perguntas e Respostas -->
+                        <button 
+                            type="button" 
+                            id="btn-copy"
+                            class="px-6 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-950/50 transition-all flex items-center justify-center gap-2.5 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-900 focus:ring-emerald-400"
+                        >
+                            <svg id="copy-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+                            </svg>
+                            <span id="copy-btn-text">Copiar Perguntas e Respostas</span>
+                        </button>
+
+                        <!-- Botão Baixar em .txt -->
+                        <button 
+                            type="button" 
+                            id="btn-download"
+                            class="px-6 py-3.5 rounded-2xl bg-indigo-500 hover:bg-indigo-400 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-indigo-950/50 transition-all flex items-center justify-center gap-2.5 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-900 focus:ring-indigo-400"
+                        >
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            </svg>
+                            <span>Baixar em .txt</span>
+                        </button>
+                    </div>
+
+                    <!-- Botão Limpar Formulário (Confirmação em dois cliques) -->
+                    <button 
+                        type="button" 
+                        id="btn-clear"
+                        data-confirming="false"
+                        class="px-4 py-3.5 rounded-2xl border border-slate-700 bg-slate-800/70 hover:bg-rose-500/20 hover:border-rose-500/50 hover:text-rose-200 text-slate-300 font-semibold text-sm transition-all flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-rose-400"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                        </svg>
+                        <span id="clear-btn-text">Limpar Formulário</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="text-center pb-10 px-4 text-xs text-slate-400">
+        Ferramenta socioemocional interativa • Privacidade garantida: nenhuma resposta é enviada para servidores externos.
+    </footer>
+
+    <!-- Notificação Toast Flutuante -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900 border border-slate-700 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-semibold">
+        <span id="toast-icon" class="text-lg">✅</span>
+        <span id="toast-message">Ação concluída!</span>
+    </div>
+
+    <script>
+        /**
+         * Configuração das 10 Emoções com paletas suaves e bordas laterais coloridas
+         */
+        const emotionsData = [
+            {
+                id: 'alegria',
+                title: 'Alegria',
+                emoji: '😄',
+                question: 'Qual a coisa (ou pessoa) que te deixa mais alegre?',
+                placeholder: 'Escreva aqui o que faz você sorrir ou se sentir muito bem...',
+                borderLeft: 'border-l-amber-400',
+                cardBg: 'bg-amber-50/35',
+                badgeBg: 'bg-amber-100/90',
+                badgeText: 'text-amber-900',
+                focusRing: 'focus:ring-amber-400'
+            },
+            {
+                id: 'tristeza',
+                title: 'Tristeza',
+                emoji: '😢',
+                question: 'Qual foi o momento em que você ficou mais triste?',
+                placeholder: 'Se quiser, conte o que aconteceu e como você se sentiu...',
+                borderLeft: 'border-l-sky-400',
+                cardBg: 'bg-sky-50/35',
+                badgeBg: 'bg-sky-100/90',
+                badgeText: 'text-sky-900',
+                focusRing: 'focus:ring-sky-400'
+            },
+            {
+                id: 'raiva',
+                title: 'Raiva',
+                emoji: '😠',
+                question: 'Seus amigos já te deixaram irritado? Como foi?',
+                placeholder: 'Conte o que te deixou irritado e como você reagiu...',
+                borderLeft: 'border-l-rose-400',
+                cardBg: 'bg-rose-50/35',
+                badgeBg: 'bg-rose-100/90',
+                badgeText: 'text-rose-900',
+                focusRing: 'focus:ring-rose-400'
+            },
+            {
+                id: 'medo',
+                title: 'Medo',
+                emoji: '😨',
+                question: 'Do que você tem mais medo?',
+                placeholder: 'Pode ser algo real, uma situação, um lugar ou até um pensamento...',
+                borderLeft: 'border-l-purple-400',
+                cardBg: 'bg-purple-50/35',
+                badgeBg: 'bg-purple-100/90',
+                badgeText: 'text-purple-900',
+                focusRing: 'focus:ring-purple-400'
+            },
+            {
+                id: 'nojo',
+                title: 'Nojo',
+                emoji: '🤢',
+                question: 'Você tem nojo de alguma comida (ou de outra coisa)?',
+                placeholder: 'Qual comida, cheiro ou situação faz você fazer careta?',
+                borderLeft: 'border-l-lime-500',
+                cardBg: 'bg-lime-50/35',
+                badgeBg: 'bg-lime-100/90',
+                badgeText: 'text-lime-900',
+                focusRing: 'focus:ring-lime-500'
+            },
+            {
+                id: 'ansiedade',
+                title: 'Ansiedade',
+                emoji: '😰',
+                question: 'O que te deixa muito ansioso?',
+                placeholder: 'Quando seu coração acelera ou você fica preocupado com o que vai acontecer...',
+                borderLeft: 'border-l-orange-400',
+                cardBg: 'bg-orange-50/35',
+                badgeBg: 'bg-orange-100/90',
+                badgeText: 'text-orange-900',
+                focusRing: 'focus:ring-orange-400'
+            },
+            {
+                id: 'frustracao',
+                title: 'Frustração',
+                emoji: '😤',
+                question: 'Você já ficou frustrado por um motivo bobo? O que aconteceu?',
+                placeholder: 'Às vezes algo pequeno dá errado e chateia a gente. Lembra de alguma vez?',
+                borderLeft: 'border-l-pink-500',
+                cardBg: 'bg-pink-50/35',
+                badgeBg: 'bg-pink-100/90',
+                badgeText: 'text-pink-900',
+                focusRing: 'focus:ring-pink-400'
+            },
+            {
+                id: 'orgulho',
+                title: 'Orgulho',
+                emoji: '🌟',
+                question: 'Qual foi uma conquista ou algo que você fez e sentiu muito orgulho?',
+                placeholder: 'Algo que você conseguiu fazer, aprendeu ou uma qualidade sua...',
+                borderLeft: 'border-l-cyan-500',
+                cardBg: 'bg-cyan-50/35',
+                badgeBg: 'bg-cyan-100/90',
+                badgeText: 'text-cyan-900',
+                focusRing: 'focus:ring-cyan-500'
+            },
+            {
+                id: 'calma',
+                title: 'Calma',
+                emoji: '🍃',
+                question: 'O que mais te ajuda a se acalmar quando tudo parece agitado?',
+                placeholder: 'Uma música, respirar fundo, abraçar alguém, desenhar, ficar em silêncio...',
+                borderLeft: 'border-l-teal-400',
+                cardBg: 'bg-teal-50/35',
+                badgeBg: 'bg-teal-100/90',
+                badgeText: 'text-teal-900',
+                focusRing: 'focus:ring-teal-400'
+            },
+            {
+                id: 'empatia',
+                title: 'Empatia / Carinho',
+                emoji: '💜',
+                question: 'Quem é alguém que você gosta de ajudar ou cuidar?',
+                placeholder: 'Pode ser um familiar, amigo, animal de estimação ou alguém especial...',
+                borderLeft: 'border-l-indigo-400',
+                cardBg: 'bg-indigo-50/35',
+                badgeBg: 'bg-indigo-100/90',
+                badgeText: 'text-indigo-900',
+                focusRing: 'focus:ring-indigo-400'
+            }
+        ];
+
+        /**
+         * Inicializa a aplicação
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                setDefaultDate();
+                renderEmotionCards();
+                setupEventListeners();
+                updateUIState();
+            } catch (error) {
+                console.error('Erro ao inicializar a aplicação:', error);
+            }
+        });
+
+        /**
+         * Define a data atual no campo de data
+         */
+        function setDefaultDate() {
+            const dateInput = document.getElementById('session-date');
+            if (!dateInput) return;
+
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            dateInput.value = `${year}-${month}-${day}`;
+        }
+
+        /**
+         * Renderiza os 10 cartões interativos de emoções
+         */
+        function renderEmotionCards() {
+            const container = document.getElementById('cards-container');
+            if (!container) return;
+
+            container.innerHTML = emotionsData.map((item, index) => `
+                <article id="card-${item.id}" class="bg-white ${item.cardBg} rounded-3xl p-6 sm:p-7 border border-slate-200/80 border-l-[6px] ${item.borderLeft} shadow-soft transition-all duration-200 hover:shadow-card-hover">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                        <div class="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-2xl ${item.badgeBg} ${item.badgeText} font-display font-bold text-base sm:text-lg">
+                            <span class="text-2xl sm:text-3xl leading-none select-none" role="img" aria-label="${item.title}">${item.emoji}</span>
+                            <span>${index + 1}. ${item.title}</span>
+                        </div>
+                        
+                        <span id="status-${item.id}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-400 transition-all duration-200">
+                            Em branco
+                        </span>
+                    </div>
+
+                    <label for="input-${item.id}" class="block font-display text-lg sm:text-xl font-bold text-slate-800 mb-3.5 leading-snug">
+                        ${item.question}
+                    </label>
+
+                    <textarea 
+                        id="input-${item.id}" 
+                        data-emotion-id="${item.id}"
+                        rows="3" 
+                        placeholder="${item.placeholder}"
+                        class="emotion-textarea auto-expand w-full px-4 py-3.5 rounded-2xl bg-white border border-slate-200/90 text-slate-800 placeholder-slate-400 text-base leading-relaxed focus:outline-none focus:ring-2 ${item.focusRing} focus:border-transparent transition-all resize-none shadow-2xs"
+                    ></textarea>
+                </article>
+            `).join('');
+        }
+
+        /**
+         * Ajusta automaticamente a altura da textarea conforme o texto digitado
+         */
+        function autoResizeTextarea(textarea) {
+            if (!textarea) return;
+            textarea.style.height = 'auto';
+            textarea.style.height = `${Math.max(92, textarea.scrollHeight)}px`;
+        }
+
+        /**
+         * Atualiza a barra de progresso, os selos de cada cartão e a pré-visualização
+         */
+        function updateUIState() {
+            const textareas = document.querySelectorAll('.emotion-textarea');
+            let answeredCount = 0;
+
+            textareas.forEach(textarea => {
+                const id = textarea.getAttribute('data-emotion-id');
+                const statusBadge = document.getElementById(`status-${id}`);
+                const hasText = textarea.value.trim().length > 0;
+
+                if (hasText) {
+                    answeredCount++;
+                    if (statusBadge) {
+                        statusBadge.textContent = 'Respondido ✓';
+                        statusBadge.className = 'inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 transition-all duration-200';
+                    }
+                } else {
+                    if (statusBadge) {
+                        statusBadge.textContent = 'Em branco';
+                        statusBadge.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100/80 text-slate-400 transition-all duration-200';
+                    }
+                }
+            });
+
+            const total = emotionsData.length;
+            const percentage = Math.round((answeredCount / total) * 100);
+
+            const progressBadge = document.getElementById('progress-badge');
+            const progressBar = document.getElementById('progress-bar');
+            const progressPercent = document.getElementById('progress-percent');
+
+            if (progressBadge) progressBadge.textContent = `${answeredCount} de ${total} respondidas`;
+            if (progressBar) progressBar.style.width = `${percentage}%`;
+            if (progressPercent) progressPercent.textContent = `${percentage}%`;
+
+            // Atualiza a pré-visualização caso esteja visível
+            const previewContainer = document.getElementById('preview-container');
+            if (previewContainer && !previewContainer.classList.contains('hidden')) {
+                updatePreviewContent();
+            }
+        }
+
+        /**
+         * Gera o texto estruturado completo (cabeçalho + 10 perguntas e respostas)
+         */
+        function buildFormattedReport() {
+            const nameInput = document.getElementById('participant-name');
+            const dateInput = document.getElementById('session-date');
+
+            const rawName = nameInput ? nameInput.value.trim() : '';
+            const displayParticipant = rawName || '(Não informado)';
+            const formattedDate = formatBrazilianDate(dateInput ? dateInput.value : '');
+
+            const lines = [];
+            lines.push('====================================================================');
+            lines.push('               EXPLORANDO NOSSAS EMOÇÕES - REGISTRO                 ');
+            lines.push('====================================================================');
+            lines.push(`Participante : ${displayParticipant}`);
+            lines.push(`Data         : ${formattedDate}`);
+            lines.push('====================================================================');
+            lines.push('');
+
+            emotionsData.forEach((item, index) => {
+                const textarea = document.getElementById(`input-${item.id}`);
+                const answer = textarea && textarea.value.trim() !== ''
+                    ? textarea.value.trim()
+                    : '(Não respondida)';
+
+                lines.push(`${index + 1}. ${item.title.toUpperCase()}`);
+                lines.push(`Pergunta: ${item.question}`);
+                lines.push(`Resposta: ${answer}`);
+                lines.push('--------------------------------------------------------------------');
+                lines.push('');
+            });
+
+            return lines.join('\r\n').trim();
+        }
+
+        /**
+         * Atualiza o painel de pré-visualização de texto
+         */
+        function updatePreviewContent() {
+            const previewContent = document.getElementById('preview-content');
+            if (previewContent) {
+                previewContent.textContent = buildFormattedReport();
+            }
+        }
+
+        /**
+         * Copia as perguntas e respostas para a área de transferência
+         * Usa navigator.clipboard.writeText com fallback seguro para document.execCommand('copy')
+         */
+        async function copyReportToClipboard() {
+            const reportText = buildFormattedReport();
+            let copied = false;
+
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(reportText);
+                    copied = true;
+                }
+            } catch (err) {
+                // Silenciosamente recorre ao fallback caso o navegador/iframe bloqueie clipboard API
+                copied = false;
+            }
+
+            if (!copied) {
+                try {
+                    const tempTextArea = document.createElement('textarea');
+                    tempTextArea.value = reportText;
+                    tempTextArea.style.position = 'fixed';
+                    tempTextArea.style.left = '-9999px';
+                    tempTextArea.style.top = '0';
+                    tempTextArea.setAttribute('readonly', '');
+                    document.body.appendChild(tempTextArea);
+                    tempTextArea.select();
+                    tempTextArea.setSelectionRange(0, tempTextArea.value.length);
+                    copied = document.execCommand('copy');
+                    document.body.removeChild(tempTextArea);
+                } catch (fallbackErr) {
+                    console.error('Erro no fallback de cópia:', fallbackErr);
+                    copied = false;
+                }
+            }
+
+            if (copied) {
+                triggerCopyButtonFeedback();
+                showToast('Perguntas e respostas copiadas para a área de transferência!', '📋');
+            } else {
+                showToast('Não foi possível copiar automaticamente. Use a Pré-visualização.', '⚠️');
+            }
+        }
+
+        /**
+         * Feedback visual imediato no botão de copiar ('Copiado! ✓')
+         */
+        let copyFeedbackTimeout;
+        function triggerCopyButtonFeedback() {
+            const copyBtn = document.getElementById('btn-copy');
+            const copyBtnText = document.getElementById('copy-btn-text');
+            if (!copyBtn || !copyBtnText) return;
+
+            copyBtnText.textContent = 'Copiado! ✓';
+            copyBtn.classList.remove('bg-emerald-500', 'hover:bg-emerald-400');
+            copyBtn.classList.add('bg-teal-300', 'ring-2', 'ring-emerald-300');
+
+            clearTimeout(copyFeedbackTimeout);
+            copyFeedbackTimeout = setTimeout(() => {
+                copyBtnText.textContent = 'Copiar Perguntas e Respostas';
+                copyBtn.classList.remove('bg-teal-300', 'ring-2', 'ring-emerald-300');
+                copyBtn.classList.add('bg-emerald-500', 'hover:bg-emerald-400');
+            }, 2500);
+        }
+
+        /**
+         * Gera e baixa o arquivo .txt em UTF-8 com BOM
+         */
+        function downloadReportAsTxt() {
+            try {
+                const reportText = buildFormattedReport();
+                const nameInput = document.getElementById('participant-name');
+                const dateInput = document.getElementById('session-date');
+
+                const rawName = nameInput ? nameInput.value.trim() : '';
+                const safeName = rawName ? sanitizeFilename(rawName) : 'participante';
+                const rawDate = dateInput && dateInput.value ? dateInput.value : new Date().toISOString().slice(0, 10);
+
+                const fileName = `emocoes_${safeName}_${rawDate}.txt`;
+
+                const blob = new Blob(['\uFEFF' + reportText], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = fileName;
+                document.body.appendChild(link);
+                link.click();
+
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+
+                showToast(`Arquivo "${fileName}" baixado com sucesso!`, '✅');
+            } catch (error) {
+                console.error('Erro ao baixar arquivo .txt:', error);
+                showToast('Ocorreu um erro ao gerar o arquivo .txt.', '⚠️');
+            }
+        }
+
+        /**
+         * Configura os ouvintes de eventos
+         */
+        function setupEventListeners() {
+            // Monitora digitação e auto-ajuste das textareas
+            const container = document.getElementById('cards-container');
+            if (container) {
+                container.addEventListener('input', (e) => {
+                    if (e.target.classList.contains('emotion-textarea')) {
+                        autoResizeTextarea(e.target);
+                        updateUIState();
+                    }
+                });
+            }
+
+            // Monitora alterações em Nome e Data para atualizar prévia
+            const nameInput = document.getElementById('participant-name');
+            const dateInput = document.getElementById('session-date');
+            if (nameInput) nameInput.addEventListener('input', updateUIState);
+            if (dateInput) dateInput.addEventListener('change', updateUIState);
+
+            // Botão Copiar
+            const copyBtn = document.getElementById('btn-copy');
+            if (copyBtn) {
+                copyBtn.addEventListener('click', copyReportToClipboard);
+            }
+
+            // Botão Baixar .txt
+            const downloadBtn = document.getElementById('btn-download');
+            if (downloadBtn) {
+                downloadBtn.addEventListener('click', downloadReportAsTxt);
+            }
+
+            // Botão Pré-visualizar Texto
+            const previewBtn = document.getElementById('btn-preview');
+            const previewContainer = document.getElementById('preview-container');
+            const previewBtnLabel = document.getElementById('preview-btn-label');
+            if (previewBtn && previewContainer && previewBtnLabel) {
+                previewBtn.addEventListener('click', () => {
+                    const isHidden = previewContainer.classList.contains('hidden');
+                    if (isHidden) {
+                        updatePreviewContent();
+                        previewContainer.classList.remove('hidden');
+                        previewBtnLabel.textContent = 'Ocultar Prévia';
+                    } else {
+                        previewContainer.classList.add('hidden');
+                        previewBtnLabel.textContent = 'Pré-visualizar Texto';
+                    }
+                });
+            }
+
+            // Botão Limpar Formulário com confirmação em dois cliques
+            const clearBtn = document.getElementById('btn-clear');
+            const clearBtnText = document.getElementById('clear-btn-text');
+            let clearResetTimeout;
+
+            if (clearBtn && clearBtnText) {
+                clearBtn.addEventListener('click', () => {
+                    const isConfirming = clearBtn.getAttribute('data-confirming') === 'true';
+
+                    if (!isConfirming) {
+                        // Primeiro clique: pede confirmação visual no próprio botão
+                        clearBtn.setAttribute('data-confirming', 'true');
+                        clearBtnText.textContent = 'Confirmar limpeza?';
+                        clearBtn.classList.remove('bg-slate-800/70', 'border-slate-700', 'text-slate-300');
+                        clearBtn.classList.add('bg-rose-600', 'border-rose-500', 'text-white');
+
+                        clearTimeout(clearResetTimeout);
+                        clearResetTimeout = setTimeout(() => {
+                            resetClearButtonState(clearBtn, clearBtnText);
+                        }, 4000);
+                    } else {
+                        // Segundo clique: executa a limpeza
+                        clearTimeout(clearResetTimeout);
+                        clearAllFields();
+                        resetClearButtonState(clearBtn, clearBtnText);
+                        showToast('Formulário limpo e pronto para um novo registro!', '🧹');
+                    }
+                });
+            }
+        }
+
+        /**
+         * Restaura o estado padrão do botão de limpar
+         */
+        function resetClearButtonState(btn, label) {
+            btn.setAttribute('data-confirming', 'false');
+            label.textContent = 'Limpar Formulário';
+            btn.classList.remove('bg-rose-600', 'border-rose-500', 'text-white');
+            btn.classList.add('bg-slate-800/70', 'border-slate-700', 'text-slate-300');
+        }
+
+        /**
+         * Limpa todos os campos e retorna ao topo suavemente
+         */
+        function clearAllFields() {
+            const nameInput = document.getElementById('participant-name');
+            if (nameInput) nameInput.value = '';
+
+            setDefaultDate();
+
+            const textareas = document.querySelectorAll('.emotion-textarea');
+            textareas.forEach(textarea => {
+                textarea.value = '';
+                textarea.style.height = '92px';
+            });
+
+            updateUIState();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * Formata data ISO (YYYY-MM-DD) para DD/MM/AAAA
+         */
+        function formatBrazilianDate(isoDate) {
+            if (!isoDate) return 'Não informada';
+            const parts = isoDate.split('-');
+            if (parts.length !== 3) return isoDate;
+            return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        }
+
+        /**
+         * Sanitiza string para nome de arquivo seguro
+         */
+        function sanitizeFilename(text) {
+            return text
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .trim()
+                .replace(/[^a-z0-9]+/g, '_')
+                .replace(/^_+|_+$/g, '');
+        }
+
+        /**
+         * Exibe notificação flutuante (Toast)
+         */
+        let toastTimeout;
+        function showToast(message, icon = '✅') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+
+            if (!toast || !toastMessage || !toastIcon) return;
+
+            toastMessage.textContent = message;
+            toastIcon.textContent = icon;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
